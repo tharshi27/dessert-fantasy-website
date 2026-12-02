@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dessert Fantasy | Sitra</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}">Dessert <span>Fantasy</span></a>
+  <nav>
+    <a href="{{ url_for('home') }}">Menu</a>
+    <a href="{{ url_for('cart') }}">Cart</a>
+    {% if session.get('customer_id') %}
+      <a href="{{ url_for('my_orders') }}">My Orders</a><a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Customer Login</a><a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+    <a href="{{ url_for('owner_login') }}">Owner</a>
+  </nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="notice">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>© 2025 Dessert Fantasy · Sitra, Coimbatore</footer>
+</body></html>

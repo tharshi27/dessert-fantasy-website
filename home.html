@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">A little sweetness, every day</p><h1>Welcome to <span>Dessert Fantasy</span></h1>
+  <p>Discover your favourite treats in Sitra, Coimbatore.</p><a class="btn" href="#menu">Explore Menu</a></div>
+  <div class="hero-art">🍰<br><small>Made for your sweet moments</small></div>
+</section>
+<h2 id="menu">Today's Dessert Menu</h2>
+<div class="products">
+{% for item in items %}
+  <article class="product">
+    <div class="product-image">🍓</div><h3>{{ item.name }}</h3><p>{{ item.description }}</p>
+    {% if item.price > 0 %}<strong>₹{{ "%.2f"|format(item.price) }}</strong>{% else %}<strong>Price to be updated</strong>{% endif %}
+    <form method="post" action="{{ url_for('add_to_cart', item_id=item.id) }}"><button class="btn" {% if item.price<=0 %}disabled{% endif %}>Add to Cart</button></form>
+  </article>
+{% else %}<p>Today's menu will be updated soon.</p>{% endfor %}
+</div>{% endblock %}
